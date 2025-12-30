@@ -1,38 +1,91 @@
+/* ---------- پایه ---------- */
 .App {
+  max-width: 860px;
+  margin: 40px auto;
   text-align: center;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  background-color: #1b1b2f;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+h1 {
+  margin-bottom: 20px;
+  font-size: 2.2em;
+  letter-spacing: 1px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+button {
+  background: none;
+  border: 2px solid #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1em;
+  transition: 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+button:hover {
+  background: #c23866;
+  color: #fff;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ---------- گرید کارت‌ها ---------- */
+.card-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  justify-items: center;
+}
+
+/* ---------- کارت ---------- */
+.card {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  perspective: 1000px; /* برای افکت چرخش */
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  object-fit: cover;
+  backface-visibility: hidden;
+  transition: transform 0.6s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* ---------- حالت پشت و رو ---------- */
+.card .front {
+  transform: rotateY(180deg);
+}
+
+.card.flipped .front {
+  transform: rotateY(0deg);
+}
+
+.card.flipped .back {
+  transform: rotateY(180deg);
+}
+
+/* ---------- تصویر پشت کارت ---------- */
+.card .back {
+  transform: rotateY(0deg);
+}
+
+/* ---------- شمارنده نوبت ---------- */
+p {
+  margin-top: 20px;
+  font-size: 1.1em;
+  color: #ddd;
 }
